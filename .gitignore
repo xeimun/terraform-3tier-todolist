@@ -1,0 +1,32 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+terraform.tfvars
+terraform.tfvars.json
+# DO NOT ignore the lock file:
+# !.terraform.lock.hcl
+
+# Ansible
+*.retry
+*.vault_pass
+# 실사용 인벤토리를 로컬에서만 유지하려면 아래 줄 활성화
+# ansible/inventory.yml
+
+# Keys
+*.pem
+*.key
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# Misc
+.DS_Store
+*.swp

@@ -1,0 +1,18 @@
+all:
+  hosts:
+    ec2:
+      ansible_host: 52.221.218.125 # 접속 대상의 공인 IP/호스트네임
+      ansible_user: ubuntu # SSH 로그인 사용자 (우분투 AMI 기본 ubuntu)
+      ansible_ssh_private_key_file: ~/.ssh/sesac-jmj-ec2 # SSH 개인키 경로
+
+      # --- 앱 배포 변수 ---
+      service_name: todolist
+      app_dir: /opt/todolist
+      app_port: 8080
+
+      # 로컬 JAR 경로 (WSL 기준)
+      jar_src: /mnt/c/Dev/projects/aws-labs-v1/apps/todo-list/backend/build/libs/todo-v1-0.0.1-SNAPSHOT.jar
+
+      # RDS 연결 정보
+      db_endpoint: sesac-jmj-mysql.cz88qouag4co.ap-southeast-1.rds.amazonaws.com
+      db_name: todolist

@@ -1,0 +1,20 @@
+---
+- name: Update todolist JAR and restart
+  hosts: all
+  become: true
+  vars:
+    jar_dest: "{{ app_dir }}/todolist.jar"
+
+  tasks:
+    - name: Copy new JAR
+      copy:
+        src: "{{ jar_src }}"
+        dest: "{{ jar_dest }}"
+        owner: ubuntu
+        group: ubuntu
+        mode: "0755"
+
+    - name: Restart service
+      systemd:
+        name: "{{ service_name }}"
+        state: restarted
