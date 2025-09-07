@@ -15,7 +15,7 @@ terraform.tfvars.json
 
 # Ansible
 *.retry
-*.vault_pass
+*.vault_pass.txt
 # 실사용 인벤토리를 로컬에서만 유지하려면 아래 줄 활성화
 # ansible/inventory.yml
 

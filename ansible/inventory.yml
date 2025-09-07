@@ -1,7 +1,7 @@
 all:
   hosts:
     ec2:
-      ansible_host: 52.221.218.125 # 접속 대상의 공인 IP/호스트네임
+      ansible_host: 54.169.61.35 # 접속 대상의 공인 IP/호스트네임, 리소스 재생성 시마다 EC2 Public IP 변경
       ansible_user: ubuntu # SSH 로그인 사용자 (우분투 AMI 기본 ubuntu)
       ansible_ssh_private_key_file: ~/.ssh/sesac-jmj-ec2 # SSH 개인키 경로
 
@@ -11,8 +11,8 @@ all:
       app_port: 8080
 
       # 로컬 JAR 경로 (WSL 기준)
-      jar_src: /mnt/c/Dev/projects/aws-labs-v1/apps/todo-list/backend/build/libs/todo-v1-0.0.1-SNAPSHOT.jar
-
+      jar_src: /mnt/c/build/todo-v1-0.0.1-SNAPSHOT.jar
+    
       # RDS 연결 정보
-      db_endpoint: sesac-jmj-mysql.cz88qouag4co.ap-southeast-1.rds.amazonaws.com
+      db_endpoint: sesac-jmj-mysql.cz88qouag4co.ap-southeast-1.rds.amazonaws.com # 리소스 재생성 시마다 RDS 엔드포인트 변경 필요
       db_name: todolist
